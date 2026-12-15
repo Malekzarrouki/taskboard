@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>TaskBoard - New Task</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f5f5f5; }
+        header, footer { padding: 15px; background: white; }
+        nav a { margin-right: 20px; }
+        main { background: white; padding: 25px; margin: 25px 0; border-radius: 8px; max-width: 600px; }
+        label { display: block; margin-top: 15px; }
+        input, textarea, select { margin-top: 5px; padding: 8px; }
+        .error { color: red; }
+    </style>
+</h:head>
+<h:body>
+
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main>
+        <h2>New Task</h2>
+
+        <h:form>
+            <h:outputLabel for="name" value="Name"/>
+            <h:inputText id="name" value="#{newTask.task.name}" required="true"
+                         requiredMessage="Le nom est obligatoire">
+                <f:validateLength maximum="100"/>
+            </h:inputText>
+            <h:message for="name" styleClass="error"/>
+
+            <h:outputLabel for="description" value="Description"/>
+            <h:inputTextarea id="description" value="#{newTask.task.description}"
+                             required="true" requiredMessage="La description est obligatoire">
+                <f:validateLength maximum="500"/>
+            </h:inputTextarea>
+            <h:message for="description" styleClass="error"/>
+
+            <h:outputLabel for="status" value="Status"/>
+            <h:selectOneMenu id="status" value="#{newTask.task.status}">
+                <f:selectItem itemValue="TODO" itemLabel="TODO"/>
+                <f:selectItem itemValue="DOING" itemLabel="DOING"/>
+                <f:selectItem itemValue="DONE" itemLabel="DONE"/>
+            </h:selectOneMenu>
+            <h:message for="status" styleClass="error"/>
+
+            <p>
+                <h:commandButton value="Save" action="#{newTask.save}"/>
+                <h:button value="Cancel" outcome="tasks"/>
+            </p>
+        </h:form>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+
+</h:body>
+</html>
