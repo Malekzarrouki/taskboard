@@ -24,7 +24,11 @@
                 <h3>TODO</h3>
                 <ul>
                     <ui:repeat var="task" value="#{taskList.todoTasks}">
-                        <li>#{task.name}</li>
+                        <li>
+                            <h:outputLink value="details.xhtml?id=#{task.id}">
+                                <h:outputText value="#{task.name}"/>
+                            </h:outputLink>
+                        </li>
                     </ui:repeat>
                 </ul>
             </section>
@@ -33,7 +37,11 @@
                 <h3>DOING</h3>
                 <ul>
                     <ui:repeat var="task" value="#{taskList.doingTasks}">
-                        <li>#{task.name}</li>
+                        <li>
+                            <h:outputLink value="details.xhtml?id=#{task.id}">
+                                <h:outputText value="#{task.name}"/>
+                            </h:outputLink>
+                        </li>
                     </ui:repeat>
                 </ul>
             </section>
@@ -42,7 +50,11 @@
                 <h3>DONE</h3>
                 <ul>
                     <ui:repeat var="task" value="#{taskList.doneTasks}">
-                        <li>#{task.name}</li>
+                        <li>
+                            <h:outputLink value="details.xhtml?id=#{task.id}">
+                                <h:outputText value="#{task.name}"/>
+                            </h:outputLink>
+                        </li>
                     </ui:repeat>
                 </ul>
             </section>
