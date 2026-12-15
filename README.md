@@ -1,0 +1,3 @@
+Zarrouki Malek
+
+Ce projet a été fait dans le cadre du cours Jakarta EE. Le but est de créer une petite application pour gérer des taches avec Java 17 et Jakarta Faces. J'ai utilisé une architecture MVC avec la classe Task pour représenter les taches et TaskRepository pour les stocker en mémoire. Les trois backing beans permettent de faire le lien entre les pages XHTML et les données. On peut ajouter des taches et les afficher selon leur statut TODO DOING ou DONE. On peut aussi les modifier et les supprimer. Pour lancer le projet il faut faire mvn clean package puis déployer le fichier WAR sur GlassFish et ouvrir /taskboard/tasks.xhtml.
